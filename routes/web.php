@@ -43,12 +43,19 @@ Route::get('/item-detail', function () {
 // ==========================================
 // AGNES — Report Form, CRUD & How It Works
 // ==========================================
-Route::get('/report', function () {
-    return view('report');
-})->name('report');
 Route::get('/how-it-works', function () {
     return view('how-it-works');
 })->name('how-it-works');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/report', [ItemController::class, 'create'])->name('items.create');
+    Route::post('/report', [ItemController::class, 'store'])->name('items.store');
+    Route::get('/my-reports', [ItemController::class, 'index'])->name('items.manage');
+    Route::get('/items/{item}/edit', [ItemController::class, 'edit'])->name('items.edit');
+    Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
+    Route::delete('/items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+    Route::patch('/items/{item}/resolve', [ItemController::class, 'resolve'])->name('items.resolve');
+});
 // Nanti aktifin route dinamis ini:
 // Route::get('/report', [ItemController::class, 'create'])->name('items.create');
 // Route::post('/report', [ItemController::class, 'store'])->name('items.store');
