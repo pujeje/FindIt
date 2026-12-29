@@ -34,15 +34,20 @@ Route::get('/catalog', function () {
 // Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 
 
+
 // ==========================================
 // NAT — Item Detail & Claim Verification
 // ==========================================
 Route::get('/item-detail', function () {
     return view('item-detail');
 })->name('items.detail.static');
-// Nanti aktifin route dinamis ini:
-// Route::get('/items/{item}', [ClaimController::class, 'show'])->name('items.show');
-// Route::post('/items/{item}/claim', [ClaimController::class, 'store'])->name('claims.store');
+
+Route::get('/items/{item}', [ClaimController::class, 'show'])
+    ->name('items.show');
+
+Route::post('/items/{item}/claim', [ClaimController::class, 'store'])
+    ->name('claims.store');
+
 
 
 // ==========================================
