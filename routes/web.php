@@ -10,18 +10,13 @@ use App\Http\Controllers\ItemController;
 // ==========================================
 // NABILA — Homepage & Auth (Login / Sign Up)
 // ==========================================
-Route::get('/', function () {
-    return view('homepage');
-})->name('home');
-// Nanti ganti yang di atas jadi:
-// Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Auth routes (uncomment pas AuthController & view login/signup udah jadi)
-// Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-// Route::post('/login', [AuthController::class, 'login']);
-// Route::get('/signup', [AuthController::class, 'showSignup'])->name('signup');
-// Route::post('/signup', [AuthController::class, 'signup']);
-// Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/signup', [AuthController::class, 'showSignup'])->name('signup');
+Route::post('/signup', [AuthController::class, 'signup']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
 // ==========================================
