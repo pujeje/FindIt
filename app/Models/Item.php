@@ -18,4 +18,9 @@ class Item extends Model
         'is_deposited',
         'status',
     ];
+
+    protected $casts = [
+        'reported_at' => 'datetime',
+        'is_deposited' => 'boolean',
+    ];
 }
