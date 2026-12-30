@@ -22,11 +22,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // ==========================================
 // AMEL — Catalog & Filter / Search
 // ==========================================
-Route::get('/catalog', function () {
-    return view('catalog');
-})->name('catalog');
-// Nanti ganti yang di atas jadi:
-// Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
+Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 
 
 // ==========================================

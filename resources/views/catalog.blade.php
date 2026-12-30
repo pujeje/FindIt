@@ -59,186 +59,179 @@
       </div>
 
       <!-- Filters -->
+      <form method="GET" action="{{ route('catalog') }}">
       <section class="filter-card shadow-sm p-3 p-lg-4 mb-4" aria-label="Directory filters">
         <div class="row g-3">
           <div class="col-12 col-lg-4">
             <label for="itemSearch" class="form-label fw-semibold small">Search Items</label>
             <div class="input-group">
               <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
-              <input type="search" class="form-control" id="itemSearch" placeholder="Search item name..." aria-label="Search item name">
-            </div>
+  <input type="search"
+       class="form-control"
+       id="itemSearch"
+       name="keyword"
+       value="{{ request('keyword') }}"
+       placeholder="Search item name..."
+       aria-label="Search item name">            </div>
           </div>
           <div class="col-12 col-sm-6 col-lg-3">
             <label for="categoryFilter" class="form-label fw-semibold small">Category</label>
-            <select class="form-select" id="categoryFilter">
-              <option value="">All Categories</option>
-              <option>Electronics</option>
-              <option>Accessories</option>
-              <option>Personal Belongings</option>
-              <option>Stationery</option>
-            </select>
+            <select class="form-select" id="categoryFilter" name="category">
+        <option value="">All Categories</option>
+        <option value="Electronics" {{ request('category') == 'Electronics' ? 'selected' : '' }}>Electronics</option>
+        <option value="Accessories" {{ request('category') == 'Accessories' ? 'selected' : '' }}>Accessories</option>
+        <option value="Personal Belongings" {{ request('category') == 'Personal Belongings' ? 'selected' : '' }}>Personal Belongings</option>
+    <option value="Stationery" {{ request('category') == 'Stationery' ? 'selected' : '' }}>Stationery</option>
+</select>
           </div>
           <div class="col-12 col-sm-6 col-lg-3">
             <label for="regionFilter" class="form-label fw-semibold small">Campus Region</label>
-            <select class="form-select" id="regionFilter">
-              <option selected>All Campuses</option>
-            <option>Anggrek</option>
-            <option>Syahdan & Kijang</option>
-            <option>Alam Sutera</option>
-            <option>Bandung</option>
-            <option>Malang</option>
-            <option>Bekasi</option>
-            <option>Senayan</option>
-            <option>Semarang</option>
-            <option>Alam Sutera ASO/BASE</option>
-            <option>Medan</option>
-            </select>
+            <select class="form-select" id="regionFilter" name="region">
+  <option value="">All Campuses</option>
+  <option value="Anggrek" {{ request('region') == 'Anggrek' ? 'selected' : '' }}>Anggrek</option>
+  <option value="Syahdan & Kijang" {{ request('region') == 'Syahdan & Kijang' ? 'selected' : '' }}>Syahdan & Kijang</option>
+  <option value="Alam Sutera" {{ request('region') == 'Alam Sutera' ? 'selected' : '' }}>Alam Sutera</option>
+  <option value="Bandung" {{ request('region') == 'Bandung' ? 'selected' : '' }}>Bandung</option>
+  <option value="Malang" {{ request('region') == 'Malang' ? 'selected' : '' }}>Malang</option>
+  <option value="Bekasi" {{ request('region') == 'Bekasi' ? 'selected' : '' }}>Bekasi</option>
+  <option value="Senayan" {{ request('region') == 'Senayan' ? 'selected' : '' }}>Senayan</option>
+  <option value="Semarang" {{ request('region') == 'Semarang' ? 'selected' : '' }}>Semarang</option>
+  <option value="Alam Sutera ASO/BASE" {{ request('region') == 'Alam Sutera ASO/BASE' ? 'selected' : '' }}>Alam Sutera ASO/BASE</option>
+  <option value="Medan" {{ request('region') == 'Medan' ? 'selected' : '' }}>Medan</option>
+</select>
           </div>
           <div class="col-12 col-lg-2">
             <label for="locationFilter" class="form-label fw-semibold small">Campus Location</label>
-            <select class="form-select" id="locationFilter">
-              <option value="">All Locations</option>
-              <option>Classroom</option>
-              <option>Library</option>
-              <option>Cafeteria</option>
-              <option>Parking Area</option>
-              <option>Lobby</option>
-            </select>
+            <select class="form-select" id="locationFilter" name="location">
+  <option value="">All Locations</option>
+  <option value="Classroom" {{ request('location') == 'Classroom' ? 'selected' : '' }}>Classroom</option>
+  <option value="Library" {{ request('location') == 'Library' ? 'selected' : '' }}>Library</option>
+  <option value="Cafeteria" {{ request('location') == 'Cafeteria' ? 'selected' : '' }}>Cafeteria</option>
+  <option value="Parking Area" {{ request('location') == 'Parking Area' ? 'selected' : '' }}>Parking Area</option>
+  <option value="Lobby" {{ request('location') == 'Lobby' ? 'selected' : '' }}>Lobby</option>
+</select>
           </div>
         </div>
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-3 border-top">
-          <span class="small text-secondary"><i class="bi bi-funnel me-1"></i> Refine the directory to find an item faster.</span>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="clearFilters"><i class="bi bi-arrow-counterclockwise me-1"></i>Clear Filters</button>
-        </div>
+  <span class="small text-secondary"><i class="bi bi-funnel me-1"></i> Refine the directory to find an item faster.</span>
+  <div class="d-flex gap-2">
+    <a href="{{ route('catalog') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>Clear Filters
+    </a>
+    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">
+      Apply Filters
+    </button>
+  </div>
+</div>
       </section>
-
+      </form>
       <!-- Tabs and results count -->
       <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
-        <ul class="nav nav-pills gap-1" id="itemTabs" role="tablist" aria-label="Item status filter">
-          <li class="nav-item" role="presentation"><button class="nav-link active" type="button" data-status="all" aria-pressed="true">All Items <span class="badge text-bg-light ms-1" id="countAll">6</span></button></li>
-          <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-status="lost" aria-pressed="false">Lost Items</button></li>
-          <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-status="found" aria-pressed="false">Found Items</button></li>
-        </ul>
-        <div class="small text-secondary"><span id="resultCount">Showing 6 items</span> <span class="mx-1">·</span> Latest reports first</div>
+       <ul class="nav nav-pills gap-1" id="itemTabs" role="tablist" aria-label="Item status filter">
+
+    <li class="nav-item" role="presentation">
+        <a class="nav-link {{ !request('type') ? 'active' : '' }}"
+           href="{{ route('catalog', request()->except('type', 'page')) }}">
+            All Items
+            <span class="badge text-bg-light ms-1">{{ $allCount }}</span>
+        </a>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <a class="nav-link {{ request('type') === 'lost' ? 'active' : '' }}"
+           href="{{ route('catalog', array_merge(request()->except('page', 'type'), ['type' => 'lost'])) }}">
+            Lost Items
+            <span class="badge text-bg-light ms-1">{{ $lostCount }}</span>
+        </a>
+    </li>
+
+    <li class="nav-item" role="presentation">
+        <a class="nav-link {{ request('type') === 'found' ? 'active' : '' }}"
+           href="{{ route('catalog', array_merge(request()->except('page', 'type'), ['type' => 'found'])) }}">
+            Found Items
+            <span class="badge text-bg-light ms-1">{{ $foundCount }}</span>
+        </a>
+    </li>
+
+</ul>
+        <div class="small text-secondary">
+          Showing {{ $items->total() }} items
+          <span class="mx-1">·</span>
+          Latest reports first
+        </div>      
       </div>
 
-      <!-- Item cards -->
-      <div class="row g-4" id="itemGrid">
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="laptop" data-category="Electronics" data-region="Anggrek" data-location="Classroom" data-status="lost" data-date="October 8, 2026" data-description="A silver laptop that may have been left behind after a class session.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/E3EAFF/334A8A?text=Silver+Laptop" alt="Placeholder image of silver laptop" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-lost rounded-pill px-3 py-2">LOST</span><span class="small text-secondary"><i class="bi bi-laptop me-1"></i>Electronics</span></div>
-              <h2 class="h5 fw-bold mb-2">Silver Laptop</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Anggrek Campus</span>
-                <span><i class="bi bi-building me-2"></i>Classroom</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 8, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Silver Laptop">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
+     <!-- Item cards -->
+<div class="row g-4" id="itemGrid">
+    @forelse ($items as $item)
+        <div class="col-12 col-sm-6 col-lg-4">
+            <article class="card item-card h-100 bg-white">
+                <div class="item-image">
+                    @if ($item->photo_path)
+                        <img src="{{ asset('assets/' . $item->photo_path) }}"
+                             alt="{{ $item->name }}"
+                             loading="lazy">
+                    @else
+                        <div class="placeholder-icon">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    @endif
+                </div>
 
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="black wallet" data-category="Accessories" data-region="Syahdan" data-location="Cafeteria" data-status="lost" data-date="October 7, 2026" data-description="A black wallet possibly containing cards. Please contact the owner if found.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/F8E8D8/8A5B32?text=Black+Wallet" alt="Placeholder image of black wallet" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-lost rounded-pill px-3 py-2">LOST</span><span class="small text-secondary"><i class="bi bi-wallet2 me-1"></i>Accessories</span></div>
-              <h2 class="h5 fw-bold mb-2">Black Wallet</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Syahdan Campus</span>
-                <span><i class="bi bi-building me-2"></i>Cafeteria</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 7, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Black Wallet">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <span class="badge {{ $item->type === 'lost' ? 'badge-lost' : 'badge-found' }} rounded-pill px-3 py-2">
+                            {{ strtoupper($item->type) }}
+                        </span>
 
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="water bottle" data-category="Personal Belongings" data-region="Anggrek" data-location="Library" data-status="found" data-date="October 9, 2026" data-description="A reusable green water bottle found near the library study area.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/D8F2E7/26745C?text=Green+Water+Bottle" alt="Placeholder image of green water bottle" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-found rounded-pill px-3 py-2">FOUND</span><span class="small text-secondary"><i class="bi bi-cup-straw me-1"></i>Personal Belongings</span></div>
-              <h2 class="h5 fw-bold mb-2">Green Water Bottle</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Anggrek Campus</span>
-                <span><i class="bi bi-building me-2"></i>Library</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 9, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Green Water Bottle">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
+                        <span class="small text-secondary">
+                            {{ $item->category }}
+                        </span>
+                    </div>
 
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="keys keychain" data-category="Accessories" data-region="Kijang" data-location="Parking Area" data-status="found" data-date="October 6, 2026" data-description="A set of keys with a small keychain found near the campus parking area.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/F9EDC9/8A6C22?text=Keys+with+Keychain" alt="Placeholder image of keys with keychain" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-found rounded-pill px-3 py-2">FOUND</span><span class="small text-secondary"><i class="bi bi-key me-1"></i>Accessories</span></div>
-              <h2 class="h5 fw-bold mb-2">Keys with Keychain</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Kijang Campus</span>
-                <span><i class="bi bi-building me-2"></i>Parking Area</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 6, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Keys with Keychain">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
+                    <h2 class="h5 fw-bold mb-2">{{ $item->name }}</h2>
 
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="wireless headphones" data-category="Electronics" data-region="Syahdan" data-location="Lobby" data-status="lost" data-date="October 5, 2026" data-description="A pair of wireless headphones last seen around the main lobby.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/E9DFFC/6A4C9C?text=Wireless+Headphones" alt="Placeholder image of wireless headphones" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-lost rounded-pill px-3 py-2">LOST</span><span class="small text-secondary"><i class="bi bi-headphones me-1"></i>Electronics</span></div>
-              <h2 class="h5 fw-bold mb-2">Wireless Headphones</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Syahdan Campus</span>
-                <span><i class="bi bi-building me-2"></i>Lobby</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 5, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Wireless Headphones">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
+                    <div class="item-meta d-flex flex-column gap-2 mb-4">
+                        <span>
+                            <i class="bi bi-geo-alt me-2"></i>
+                            {{ $item->campus_region }}
+                        </span>
 
-        <div class="col-12 col-sm-6 col-lg-4 item-wrapper" data-name="notebook" data-category="Stationery" data-region="Anggrek" data-location="Classroom" data-status="found" data-date="October 10, 2026" data-description="A pink notebook found in a classroom. The owner can identify it by its contents.">
-          <article class="card item-card h-100 bg-white">
-            <div class="item-image">
-              <img src="https://placehold.co/600x400/F9DFE7/9B4F6A?text=Pink+Notebook" alt="Placeholder image of pink notebook" loading="lazy">
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><span class="badge badge-found rounded-pill px-3 py-2">FOUND</span><span class="small text-secondary"><i class="bi bi-journal-bookmark me-1"></i>Stationery</span></div>
-              <h2 class="h5 fw-bold mb-2">Pink Notebook</h2>
-              <div class="item-meta d-flex flex-column gap-2 mb-4">
-                <span><i class="bi bi-geo-alt me-2"></i>Anggrek Campus</span>
-                <span><i class="bi bi-building me-2"></i>Classroom</span>
-                <span><i class="bi bi-calendar3 me-2"></i>October 10, 2026</span>
-              </div>
-              <button class="btn btn-primary w-100 mt-auto" type="button" data-item="Pink Notebook">View Details <i class="bi bi-arrow-right ms-1"></i></button>
-            </div>
-          </article>
-        </div>
-      </div>
+                        <span>
+                            <i class="bi bi-building me-2"></i>
+                            {{ $item->campus_location }}
+                        </span>
 
-      <div class="empty-state text-center bg-white border rounded-4 py-5 px-3 mt-4" id="emptyState">
-        <div class="placeholder-icon mx-auto mb-3"><i class="bi bi-search"></i></div>
-        <h2 class="h5 fw-bold">No items found</h2>
-        <p class="text-secondary mb-3">Try adjusting your search or filters to find what you are looking for.</p>
-        <button class="btn btn-outline-primary rounded-pill px-4" id="emptyClear">Clear Filters</button>
-      </div>
+                        <span>
+                            <i class="bi bi-calendar3 me-2"></i>
+                            {{ $item->reported_at?->format('F j, Y') ?? '-' }}
+                        </span>
+                    </div>
+
+                    <a href="{{ url('/items/' . $item->id) }}"
+                       class="btn btn-primary w-100 mt-auto">
+                        View Details
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+    @empty
+        <div class="col-12 text-center py-5">
+            <div class="placeholder-icon mx-auto mb-3">
+                <i class="bi bi-search"></i>
+            </div>
+            <h2 class="h5 fw-bold">No items found</h2>
+            <p class="text-secondary mb-0">
+                Try adjusting your search or filters to find what you are looking for.
+            </p>
+        </div>
+    @endforelse
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ $items->links('pagination::bootstrap-5') }}
+</div>
 
       <!-- Pagination -->
       <nav class="d-flex justify-content-center mt-5" aria-label="Directory pagination">
@@ -270,94 +263,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (() => {
-      const cards = [...document.querySelectorAll('.item-wrapper')];
-      const search = document.getElementById('itemSearch');
-      const category = document.getElementById('categoryFilter');
-      const region = document.getElementById('regionFilter');
-      const location = document.getElementById('locationFilter');
-      const tabs = [...document.querySelectorAll('#itemTabs [data-status]')];
-      const resultCount = document.getElementById('resultCount');
-      const emptyState = document.getElementById('emptyState');
-      let activeStatus = 'all';
-
-      function filterItems() {
-        const term = search.value.trim().toLowerCase();
-        let visible = 0;
-        cards.forEach(card => {
-          const matches = card.dataset.name.includes(term)
-            && (!category.value || card.dataset.category === category.value)
-            && (!region.value || card.dataset.region === region.value)
-            && (!location.value || card.dataset.location === location.value)
-            && (activeStatus === 'all' || card.dataset.status === activeStatus);
-          card.classList.toggle('d-none', !matches);
-          if (matches) visible++;
-        });
-        resultCount.textContent = `Showing ${visible} ${visible === 1 ? 'item' : 'items'}`;
-        document.getElementById('countAll').textContent = cards.length;
-        emptyState.style.display = visible ? 'none' : 'block';
-      }
-
-      [search, category, region, location].forEach(control => {
-        control.addEventListener(control === search ? 'input' : 'change', filterItems);
-      });
-
-      tabs.forEach(tab => tab.addEventListener('click', () => {
-        activeStatus = tab.dataset.status;
-        tabs.forEach(button => {
-          const active = button === tab;
-          button.classList.toggle('active', active);
-          button.setAttribute('aria-pressed', String(active));
-        });
-        filterItems();
-      }));
-
-      function clearFilters() {
-        search.value = '';
-        category.value = '';
-        region.value = '';
-        location.value = '';
-        activeStatus = 'all';
-        tabs.forEach(tab => {
-          const active = tab.dataset.status === 'all';
-          tab.classList.toggle('active', active);
-          tab.setAttribute('aria-pressed', String(active));
-        });
-        filterItems();
-      }
-      document.getElementById('clearFilters').addEventListener('click', clearFilters);
-      document.getElementById('emptyClear').addEventListener('click', clearFilters);
-
-      const detailsModal = new bootstrap.Modal(document.getElementById('itemDetailsModal'));
-      document.querySelectorAll('[data-item]').forEach(button => {
-        button.addEventListener('click', () => {
-          const card = button.closest('.item-wrapper');
-          const title = card.querySelector('h2').textContent;
-          const status = card.dataset.status;
-          const badgeClass = status === 'lost' ? 'badge-lost' : 'badge-found';
-          document.getElementById('itemDetailsTitle').textContent = title;
-          document.getElementById('itemDetailsBody').innerHTML = `
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <span class="badge ${badgeClass} rounded-pill px-3 py-2">${status.toUpperCase()}</span>
-              <span class="small text-secondary">${card.dataset.category}</span>
-            </div>
-            <p class="mb-2"><i class="bi bi-geo-alt text-primary-custom me-2"></i>${card.dataset.location}, ${card.dataset.region} Campus</p>
-            <p class="mb-2"><i class="bi bi-calendar3 text-primary-custom me-2"></i>${card.dataset.date}</p>
-            <p class="mb-0 text-secondary small">${card.dataset.description}</p>`;
-          detailsModal.show();
-        });
-      });
-
-      document.querySelectorAll('.pagination [data-page], .pagination #prevPage a').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          document.querySelectorAll('.pagination .page-item').forEach(item => item.classList.remove('active'));
-          const page = link.dataset.page || '1';
-          const activeLink = document.querySelector(`.pagination [data-page="${page}"]`);
-          if (activeLink) activeLink.closest('.page-item').classList.add('active');
-          document.getElementById('prevPage').classList.toggle('disabled', page === '1');
-          document.getElementById('nextPage').dataset.page = String(Math.min(3, Number(page) + 1));
-        });
-      });
     })();
   </script>
 </body>
