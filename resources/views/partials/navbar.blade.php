@@ -29,13 +29,43 @@
       </ul>
       <div class="d-flex flex-wrap align-items-center gap-2">
         @auth
-        <span class="small text-secondary fw-medium mx-1 d-none d-lg-inline">
-            <i class="bi bi-person-circle me-1" style="color: #2563EB;"></i>{{ auth()->user()->name }}
-        </span>
-        <form action="{{ route('logout') }}" method="POST" class="d-inline">
-            @csrf
-            <button type="submit" class="btn btn-outline-danger btn-sm px-3 rounded-pill">Log Out</button>
-        </form>
+            <div class="dropdown">
+                <button class="btn border rounded-pill d-flex align-items-center gap-2 px-3 py-2 dropdown-toggle bg-white"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        style="font-size: 0.92rem; font-weight: 500;">
+                    <i class="bi bi-person-circle text-primary fs-6"></i>
+                    <span>{{ Auth::user()->name }}</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 p-2 mt-2" style="min-width: 200px;">
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 py-2 rounded-2 {{ request()->is('my-reports*') ? 'active' : '' }}"
+                        href="{{ url('/my-reports') }}">
+                            <i class="bi bi-folder2-open"></i>
+                            <span>My Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 py-2 rounded-2 {{ request()->is('report*') ? 'active' : '' }}"
+                        href="{{ url('/report') }}">
+                            <i class="bi bi-plus-circle"></i>
+                            <span>New Report</span>
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider my-2"></li>
+                    <li>
+                        <form method="POST" action="{{ url('/logout') }}" class="m-0">
+                            @csrf
+                            <button type="submit" class="dropdown-item d-flex align-items-center gap-2 py-2 rounded-2 text-danger">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Log Out</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
         @else
         <a href="/login" class="btn btn-outline-secondary btn-sm px-3">Log In</a>
         <a href="/signup" class="btn btn-primary btn-sm px-4 rounded-pill">Sign Up</a>
