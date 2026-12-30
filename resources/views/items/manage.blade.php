@@ -9,26 +9,14 @@
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="/">
-        <i class="bi bi-search"></i> FindIT
-      </a>
-      <div class="d-flex align-items-center gap-2 ms-auto">
-        <a href="{{ route('how-it-works') }}" class="btn btn-link text-decoration-none text-secondary btn-sm">How It Works</a>
-        <a href="{{ route('items.create') }}" class="btn btn-primary btn-sm px-3 rounded-pill">
-          <i class="bi bi-plus-lg me-1"></i> Report Item
-        </a>
-      </div>
-    </div>
-  </nav>
+  @include('partials.navbar')
 
   <main class="flex-grow-1 py-4 py-md-5">
     <div class="container">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">My Reports</h1>
-          <p class="text-muted small mb-0">Kelola, edit, hapus, atau tandai laporan sebagai selesai (resolved).</p>
+          <p class="text-muted small mb-0">Manage, edit, delete, or mark reports as resolved.</p>
         </div>
         <a href="{{ route('items.create') }}" class="btn btn-primary rounded-pill px-4">
           <i class="bi bi-plus-circle me-1"></i> New Report
@@ -56,11 +44,24 @@
             </thead>
             <tbody>
               @forelse ($items as $item)
+                @php
+                  $photoUrl = null;
+                  if ($item->photo_path) {
+                    $cleanPath = ltrim($item->photo_path, '/');
+                    if (\Illuminate\Support\Str::startsWith($item->photo_path, ['http://', 'https://'])) {
+                      $photoUrl = $item->photo_path;
+                    } elseif (file_exists(public_path('storage/' . $cleanPath))) {
+                      $photoUrl = asset('storage/' . $cleanPath);
+                    } elseif (file_exists(public_path('assets/' . $cleanPath))) {
+                      $photoUrl = asset('assets/' . $cleanPath);
+                    }
+                  }
+                @endphp
                 <tr>
                   <td>
                     <div class="d-flex align-items-center gap-3">
-                      @if ($item->photo_path)
-                        <img src="{{ asset('storage/' . $item->photo_path) }}" alt="{{ $item->name }}" class="rounded-3 object-fit-cover" style="width:48px;height:48px;">
+                      @if ($photoUrl)
+                        <img src="{{ $photoUrl }}" alt="{{ $item->name }}" class="rounded-3 object-fit-cover" style="width:48px;height:48px;">
                       @else
                         <div class="rounded-3 bg-light border d-flex align-items-center justify-content-center text-muted" style="width:48px;height:48px;">
                           <i class="bi bi-image"></i>
@@ -103,7 +104,7 @@
                         </form>
                       @endif
 
-                      <form action="{{ route('items.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+                      <form action="{{ route('items.destroy', $item) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this report?');">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-outline-danger btn-sm">
@@ -116,7 +117,7 @@
               @empty
                 <tr>
                   <td colspan="5" class="text-center py-5 text-muted">
-                    Belum ada laporan. <a href="{{ route('items.create') }}">Buat laporan pertamamu sekarang.</a>
+                    No reports yet. <a href="{{ route('items.create') }}">Create your first report now.</a>
                   </td>
                 </tr>
               @endforelse
@@ -125,15 +126,13 @@
         </div>
       </div>
 
-      <div class="mt-4">
-        {{ $items->links() }}
+      <div class="mt-4 d-flex justify-content-center">
+        {{ $items->links('pagination::bootstrap-5') }}
       </div>
     </div>
   </main>
 
-  <footer class="bg-white border-top py-4 mt-auto">
-    <div class="container text-center text-muted small">&copy; 2026 FindIT · Campus Lost & Found Platform.</div>
-  </footer>
+  @include('partials.footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
