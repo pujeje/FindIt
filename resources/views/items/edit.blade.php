@@ -9,14 +9,7 @@
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2" href="/">
-        <i class="bi bi-search"></i> FindIT
-      </a>
-      <a href="{{ route('items.manage') }}" class="btn btn-outline-secondary btn-sm px-3 ms-auto">Back to My Reports</a>
-    </div>
-  </nav>
+  @include('partials.navbar')
 
   <main class="flex-grow-1 py-4">
     <div class="container">
@@ -24,7 +17,7 @@
         <div class="col-lg-8">
           <div class="text-center my-4">
             <h1 class="fw-bold mb-1">Edit Report</h1>
-            <p class="text-muted mb-0">Perbarui detail laporan kamu</p>
+            <p class="text-muted mb-0">Update your report details</p>
           </div>
 
           @if ($errors->any())
@@ -39,9 +32,20 @@
 
           @php
             $selectedType = old('type', $item->type);
-            $categories = ['Student ID', 'Electronics', 'Tumbler/Bottles', 'Keys', 'Books', 'Bags'];
+            $categories = ['Accessories', 'Clothing', 'Documents', 'Electronics', 'Others'];
             $regions = ['Anggrek', 'Syahdan & Kijang', 'Alam Sutera', 'Bandung', 'Malang', 'Bekasi', 'Senayan', 'Semarang', 'Alam Sutera ASO/BASE', 'Medan'];
-            $locations = ['LKC', 'Student Corner Lt 4', 'Atrium'];
+            $locations = ['LKC', 'Library', 'Classroom', 'Student Lounge', 'Main Lobby', 'Cafeteria', 'Atrium', 'Student Corner Lt 4', 'Parking Area', 'Others'];
+            $photoUrl = null;
+            if ($item->photo_path) {
+              $cleanPath = ltrim($item->photo_path, '/');
+              if (\Illuminate\Support\Str::startsWith($item->photo_path, ['http://', 'https://'])) {
+                $photoUrl = $item->photo_path;
+              } elseif (file_exists(public_path('storage/' . $cleanPath))) {
+                $photoUrl = asset('storage/' . $cleanPath);
+              } elseif (file_exists(public_path('assets/' . $cleanPath))) {
+                $photoUrl = asset('assets/' . $cleanPath);
+              }
+            }
           @endphp
 
           <div class="card border-0 shadow-sm rounded-4 mb-5">
@@ -99,9 +103,9 @@
 
                 <div class="mb-3">
                   <label for="photo" class="form-label fw-semibold">Replace Photo (optional)</label>
-                  @if ($item->photo_path)
+                  @if ($photoUrl)
                     <div class="mb-2">
-                      <img src="{{ asset('storage/' . $item->photo_path) }}" alt="{{ $item->name }}" class="rounded-3 border object-fit-cover" style="height:120px;">
+                      <img src="{{ $photoUrl }}" alt="{{ $item->name }}" class="rounded-3 border object-fit-cover" style="height:120px;">
                     </div>
                   @endif
                   <input class="form-control" type="file" id="photo" name="photo" accept="image/png,image/jpeg,image/webp">
@@ -132,9 +136,7 @@
     </div>
   </main>
 
-  <footer class="bg-white border-top py-4 mt-auto">
-    <div class="container text-center text-muted small">&copy; 2026 FindIT · Campus Lost & Found Platform.</div>
-  </footer>
+  @include('partials.footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

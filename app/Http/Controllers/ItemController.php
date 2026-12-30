@@ -63,7 +63,7 @@ class ItemController extends Controller
 
         return redirect()
             ->route('items.manage')
-            ->with('success', 'Laporan berhasil dikirim!');
+            ->with('success', 'Report submitted successfully!');
     }
 
     /**
@@ -113,7 +113,7 @@ class ItemController extends Controller
 
         return redirect()
             ->route('items.manage')
-            ->with('success', 'Laporan berhasil diperbarui.');
+            ->with('success', 'Report updated successfully.');
     }
 
     /**
@@ -122,12 +122,12 @@ class ItemController extends Controller
     public function resolve(Item $item)
     {
         if ($item->status === 'resolved') {
-            return back()->with('success', 'Laporan ini sudah berstatus resolved.');
+            return back()->with('success', 'This report is already marked as resolved.');
         }
 
         $item->update(['status' => 'resolved']);
 
-        return back()->with('success', 'Laporan berhasil ditandai sebagai Resolved.');
+        return back()->with('success', 'Report marked as resolved.');
     }
 
     /**
@@ -143,6 +143,6 @@ class ItemController extends Controller
 
         return redirect()
             ->route('items.manage')
-            ->with('success', 'Laporan berhasil dihapus.');
+            ->with('success', 'Report deleted successfully.');
     }
 }

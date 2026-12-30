@@ -28,35 +28,8 @@
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-primary-custom d-flex align-items-center gap-2" href="/">
-        <i class="bi bi-search"></i> FindIT
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navmenu">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/catalog">Lost & Found</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('how-it-works') }}">How It Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-        </ul>
-        <div class="d-flex align-items-center gap-2">
-          @auth
-            <a href="{{ route('items.manage') }}" class="btn btn-outline-secondary btn-sm px-3">My Reports</a>
-          @else
-            <a href="/login" class="btn btn-outline-secondary btn-sm px-3">Log In</a>
-            <a href="/signup" class="btn btn-primary btn-sm px-4 rounded-pill">Sign Up</a>
-          @endauth
-        </div>
-      </div>
-    </div>
-  </nav>
+  @include('partials.navbar')
 
-  <!-- MAIN CONTENT -->
   <main class="flex-grow-1 py-4">
     <div class="container">
 
@@ -77,7 +50,7 @@
 
           @if ($errors->any())
             <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
-              <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-2"></i>Periksa kembali data laporan kamu:</div>
+              <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-2"></i>Please check your report details:</div>
               <ul class="mb-0 small">
                 @foreach ($errors->all() as $error)
                   <li>{{ $error }}</li>
@@ -89,9 +62,9 @@
 
           @php
             $selectedType = old('type', request('type') === 'found' ? 'found' : 'lost');
-            $categories = ['Student ID', 'Electronics', 'Tumbler/Bottles', 'Keys', 'Books', 'Bags'];
+            $categories = ['Accessories', 'Clothing', 'Documents', 'Electronics', 'Others'];
             $regions = ['Anggrek', 'Syahdan & Kijang', 'Alam Sutera', 'Bandung', 'Malang', 'Bekasi', 'Senayan', 'Semarang', 'Alam Sutera ASO/BASE', 'Medan'];
-            $locations = ['LKC', 'Student Corner Lt 4', 'Atrium'];
+            $locations = ['LKC', 'Library', 'Classroom', 'Student Lounge', 'Main Lobby', 'Cafeteria', 'Atrium', 'Student Corner Lt 4', 'Parking Area', 'Others'];
           @endphp
 
           <div class="card border-0 shadow-sm rounded-4 mb-5">
@@ -100,7 +73,6 @@
               <form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
-                <!-- Report Type Toggle -->
                 <div class="btn-group w-100 mb-4" role="group" aria-label="Report type">
                   <input type="radio" class="btn-check" name="type" id="typeLost" value="lost" autocomplete="off" @checked($selectedType === 'lost')>
                   <label class="btn btn-outline-primary py-2" for="typeLost">
@@ -113,7 +85,6 @@
                   </label>
                 </div>
 
-                <!-- Item Name -->
                 <div class="mb-3">
                   <label for="name" class="form-label fw-semibold">Item Name</label>
                   <input type="text"
@@ -128,7 +99,6 @@
                   @enderror
                 </div>
 
-                <!-- Category -->
                 <div class="mb-3">
                   <label for="category" class="form-label fw-semibold">Category</label>
                   <select class="form-select @error('category') is-invalid @enderror" id="category" name="category" required>
@@ -142,7 +112,6 @@
                   @enderror
                 </div>
 
-                <!-- Campus Region & Campus Location -->
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     <label for="campus_region" class="form-label fw-semibold">Campus Region</label>
@@ -170,7 +139,6 @@
                   </div>
                 </div>
 
-                <!-- Date & Approximate Time -->
                 <div class="mb-3">
                   <label for="reported_at" class="form-label fw-semibold">Date &amp; Approximate Time</label>
                   <input type="datetime-local"
@@ -184,7 +152,6 @@
                   @enderror
                 </div>
 
-                <!-- Upload Photo -->
                 <div class="mb-3">
                   <label for="photo" class="form-label fw-semibold">Upload Photo</label>
                   <input class="form-control @error('photo') is-invalid @enderror"
@@ -192,13 +159,12 @@
                          id="photo"
                          name="photo"
                          accept="image/png,image/jpeg,image/webp">
-                  <div class="form-text">Format JPG, PNG, atau WEBP (maks. 2 MB).</div>
+                  <div class="form-text">JPG, PNG, or WEBP format (max. 2 MB).</div>
                   @error('photo')
                     <div class="invalid-feedback">{{ $message }}</div>
                   @enderror
                 </div>
 
-                <!-- Item Description -->
                 <div class="mb-3">
                   <label for="description" class="form-label fw-semibold">Item Description</label>
                   <textarea class="form-control @error('description') is-invalid @enderror"
@@ -212,7 +178,6 @@
                   @enderror
                 </div>
 
-                <!-- Security Checkbox -->
                 <div class="form-check mb-4">
                   <input class="form-check-input"
                          type="checkbox"
@@ -225,7 +190,6 @@
                   </label>
                 </div>
 
-                <!-- Submit -->
                 <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
                   <i class="bi bi-send me-1"></i> Submit Report
                 </button>
@@ -235,7 +199,7 @@
           </div>
 
           <p class="text-center text-muted small mb-0">
-            Ingin tahu alur pengembalian barang? <a href="{{ route('how-it-works') }}" class="text-decoration-none fw-semibold">Lihat How It Works</a>
+            Want to know how item returns work? <a href="{{ route('how-it-works') }}" class="text-decoration-none fw-semibold">View How It Works</a>
           </p>
 
         </div>
@@ -244,12 +208,7 @@
     </div>
   </main>
 
-  <footer class="bg-white border-top py-4 mt-auto">
-    <div class="container text-center text-muted small">
-      <p class="mb-1">&copy; 2026 FindIT · Campus Lost & Found Platform. All rights reserved.</p>
-      <p class="mb-0">Connecting students and helping lost belongings find their way back home.</p>
-    </div>
-  </footer>
+  @include('partials.footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

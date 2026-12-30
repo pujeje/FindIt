@@ -11,6 +11,7 @@ use App\Http\Controllers\ItemController;
 // NABILA — Homepage & Auth (Login / Sign Up)
 // ==========================================
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::redirect('/about', '/#about');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
@@ -25,7 +26,6 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 
 
-
 // ==========================================
 // NAT — Item Detail & Claim Verification
 // ==========================================
@@ -33,12 +33,8 @@ Route::get('/item-detail', function () {
     return view('item-detail');
 })->name('items.detail.static');
 
-Route::get('/items/{item}', [ClaimController::class, 'show'])
-    ->name('items.show');
-
-Route::post('/items/{item}/claim', [ClaimController::class, 'store'])
-    ->name('claims.store');
-
+Route::get('/items/{item}', [ClaimController::class, 'show'])->name('items.show');
+Route::post('/items/{item}/claim', [ClaimController::class, 'store'])->name('claims.store');
 
 
 // ==========================================
@@ -57,10 +53,3 @@ Route::middleware('auth')->group(function () {
     Route::delete('/items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
     Route::patch('/items/{item}/resolve', [ItemController::class, 'resolve'])->name('items.resolve');
 });
-// Nanti aktifin route dinamis ini:
-// Route::get('/report', [ItemController::class, 'create'])->name('items.create');
-// Route::post('/report', [ItemController::class, 'store'])->name('items.store');
-// Route::get('/items/{item}/edit', [ItemController::class, 'edit'])->name('items.edit');
-// Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
-// Route::delete('/items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
-// Route::patch('/items/{item}/resolve', [ItemController::class, 'resolve'])->name('items.resolve');
